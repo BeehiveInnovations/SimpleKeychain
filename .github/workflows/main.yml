@@ -12,6 +12,9 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
+env:
+    ruby: '3.3.1'
+
 jobs:
     authorize:
       name: Authorize
@@ -24,7 +27,7 @@ jobs:
         needs: authorize # Require approval before running on forked pull requests
         name: Test on ${{ matrix.platform.os }} using Xcode ${{ matrix.xcode }}
         environment: ${{ github.event.pull_request.head.repo.fork && 'external' || 'internal' }}
-        runs-on: macos-13
+        runs-on: macos-14
 
         env:
             xcodeproj: SimpleKeychain.xcodeproj
@@ -36,15 +39,16 @@ jobs:
               - { os: macOS, scheme: SimpleKeychain-macOS }
               - { os: tvOS, scheme: SimpleKeychain-tvOS }
             xcode: 
-              - '15.0.1'
+              - '16.1'
 
         steps:
             - name: Checkout
-              uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              uses: actions/checkout@v6
 
             - name: Set up environment
               uses: ./.github/actions/setup
               with:
+                ruby: ${{ env.ruby }}
                 xcode: ${{ matrix.xcode }}
 
             - name: Run tests
@@ -60,26 +64,27 @@ jobs:
 
             - name: Upload coverage report
               if: ${{ matrix.platform.os == 'iOS' }}
-              uses: codecov/codecov-action@13ce06bfc6bbe3ecf90edbbf1bc32fe5978ca1d3 # pin@5.3.1
+              uses: codecov/codecov-action@671740ac38dd9b0130fbe1cec585b89eea48d3de # pin@5.5.2
               with:
                 token: ${{ secrets.CODECOV_TOKEN }}
 
     test-package:
         name: Test Swift package using Xcode ${{ matrix.xcode }}
-        runs-on: macos-13
+        runs-on: macos-14
 
         strategy:
           matrix:
             xcode: 
-              - '15.0.1'
+              - '16.1'
 
         steps:
             - name: Checkout
-              uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              uses: actions/checkout@v6
 
             - name: Set up environment
               uses: ./.github/actions/setup
               with:
+                ruby: ${{ env.ruby }}
                 xcode: ${{ matrix.xcode }}
 
             - name: Run tests
@@ -87,20 +92,21 @@ jobs:
 
     pod-lint:
         name: Lint podspec using Xcode ${{ matrix.xcode }}
-        runs-on: macos-13-xlarge
+        runs-on: macos-14-xlarge
 
         strategy:
           matrix:
             xcode: 
-              - '15.2'
+              - '16.1'
 
         steps:
             - name: Checkout
-              uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              uses: actions/checkout@v6
 
             - name: Set up environment
               uses: ./.github/actions/setup
               with:
+                ruby: ${{ env.ruby }}
                 xcode: ${{ matrix.xcode }}
 
             - name: Run pod lib lint
@@ -108,11 +114,14 @@ jobs:
 
     swiftlint:
         name: Lint code with SwiftLint
-        runs-on: macos-13
+        runs-on: macos-14
 
         steps:
             - name: Checkout
-              uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+              uses: actions/checkout@v6
+              
+            - name: Install SwiftLint
+              run: brew install swiftlint
 
             - name: Run SwiftLint
               run: swiftlint lint --reporter github-actions-logging
