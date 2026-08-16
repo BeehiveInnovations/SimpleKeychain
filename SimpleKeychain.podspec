@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'SimpleKeychain'
-  s.version          = '1.2.0'
+  s.version          = '1.3.0'
   s.summary          = 'A simple Keychain wrapper for iOS, macOS, tvOS, and watchOS'
   s.description      = <<-DESC
                        Easily store your user's credentials in the Keychain.
@@ -19,5 +19,5 @@ Pod::Spec.new do |s|
   s.visionos.deployment_target = '1.0'
 
   s.source_files = 'SimpleKeychain/*.swift'
-  s.swift_versions = ['5.9']
+  s.swift_versions = ['6.0', '6.1']
 end
