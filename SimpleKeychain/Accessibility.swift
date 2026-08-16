@@ -50,3 +50,7 @@ public enum Accessibility: RawRepresentable, @unchecked Sendable {
         }
     }
 }
+
+// Source-authored conformances keep same-name-module interfaces from qualifying this type as module.type.type.
+extension Accessibility: Equatable {}
+extension Accessibility: Hashable {}

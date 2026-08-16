@@ -8,6 +8,11 @@ import Foundation
   case whenPasscodeSetThisDeviceOnly
 }
 
+// Source-authored conformances keep same-name-module interfaces from qualifying this type as module.type.type.
+extension SimpleKeychainAccessibility: Equatable {}
+extension SimpleKeychainAccessibility: Hashable {}
+extension SimpleKeychainAccessibility: RawRepresentable {}
+
 /// A 'Simple' Obj-C wrapper around `SimpleKeychain`
 @objcMembers
 public class SimpleKeychainObjC: NSObject {
