@@ -23,7 +23,7 @@ Migrating from 0.x? Check the [Migration Guide](V1_MIGRATION_GUIDE.md).
 
 ### Requirements
 
-- iOS 14.0+ / macOS 11.0+ / tvOS 14.0+ / watchOS 7.0+
+- iOS 15.0+ / macOS 12.0+ / tvOS 15.0+ / watchOS 9.0+
 - Xcode 16.x
 - Swift 6.0+
 
